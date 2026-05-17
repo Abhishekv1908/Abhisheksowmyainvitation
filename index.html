@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedding Invitation – V. Abhishek & K. Sowmya</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Great+Vibes&family=Cinzel:wght@400;600;700&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #fdf6e3;
+    --gold: #c8a84b;
+    --gold-light: #e8d08a;
+    --gold-dark: #8b6914;
+    --maroon: #6b1a1a;
+    --maroon-light: #9b2c2c;
+    --text-dark: #2c1a0e;
+    --text-mid: #5a3e28;
+    --white: #fffef8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    height: 100%;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    background: var(--cream);
+    overflow: hidden;
+  }
+
+  .page {
+    position: fixed; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    transform: translateY(40px); overflow: hidden;
+  }
+  .page.active { opacity: 1; pointer-events: all; transform: translateY(0); }
+  .page.exit-up {
+    opacity: 0; transform: translateY(-60px);
+    transition: opacity 0.6s ease, transform 0.6s ease; pointer-events: none;
+  }
+
+  .bg-texture {
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 20%, rgba(200,168,75,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 80%, rgba(107,26,26,0.06) 0%, transparent 60%),
+      #fdf6e3;
+    z-index: -1;
+  }
+  .bg-texture::before {
+    content: ''; position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(200,168,75,0.03) 40px, rgba(200,168,75,0.03) 41px),
+      repeating-linear-gradient(-45deg, transparent, transparent 40px, rgba(200,168,75,0.03) 40px, rgba(200,168,75,0.03) 41px);
+  }
+
+  .card {
+    width: min(480px, 94vw); max-height: 96vh;
+    background: linear-gradient(160deg, #fffef8 0%, #fdf6e3 100%);
+    border-radius: 4px;
+    box-shadow:
+      0 0 0 1px var(--gold), 0 0 0 6px rgba(200,168,75,0.15),
+      0 0 0 7px var(--gold), 0 20px 60px rgba(0,0,0,0.18),
+      inset 0 0 40px rgba(200,168,75,0.05);
+    padding: 26px 24px 22px; text-align: center;
+    position: relative; overflow-y: auto; scrollbar-width: none;
+  }
+  .card::-webkit-scrollbar { display: none; }
+  .card::before { content:'✦'; position:absolute; color:var(--gold); font-size:18px; opacity:.6; top:10px; left:14px; }
+  .card::after  { content:'✦'; position:absolute; color:var(--gold); font-size:18px; opacity:.6; bottom:10px; right:14px; }
+
+  .ornament-line {
+    display: flex; align-items: center; gap: 10px;
+    margin: 9px 0; color: var(--gold);
+  }
+  .ornament-line span { font-size: 13px; }
+  .ornament-line::before, .ornament-line::after {
+    content: ''; flex: 1; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .page-title { font-family:'Great Vibes',cursive; font-size:32px; color:var(--maroon); margin-bottom:5px; }
+  .section-label { font-size:11px; letter-spacing:3px; text-transform:uppercase; color:var(--gold-dark); margin-bottom:5px; font-family:'Lato',sans-serif; font-weight:300; }
+  .next-hint { font-size:10px; color:var(--gold-dark); letter-spacing:2px; font-family:'Lato',sans-serif; font-weight:300; }
+
+  /* PAGE 1 */
+  #p1 .deity-row { display:flex; justify-content:center; gap:24px; margin-bottom:9px; font-size:38px; }
+  #p1 .main-title { font-family:'Great Vibes',cursive; font-size:clamp(34px,9vw,48px); color:var(--maroon); text-shadow:0 2px 8px rgba(107,26,26,.18); line-height:1.1; margin-bottom:3px; }
+  #p1 .couple-names { font-family:'Cinzel',serif; font-size:clamp(13px,3.6vw,16px); font-weight:700; color:var(--maroon); letter-spacing:1px; margin:5px 0 2px; }
+  #p1 .amp { font-family:'Great Vibes',cursive; font-size:34px; color:var(--gold-dark); display:block; margin:1px 0; }
+  #p1 .date-badge { background:linear-gradient(135deg,var(--maroon),var(--maroon-light)); color:var(--gold-light); font-family:'Cinzel',serif; font-size:12px; letter-spacing:2px; padding:7px 20px; border-radius:2px; display:inline-block; margin-top:10px; box-shadow:0 4px 14px rgba(107,26,26,.25); }
+  #p1 .tap-hint { margin-top:14px; font-size:11px; color:var(--gold-dark); letter-spacing:1.5px; opacity:.75; animation:pulse 2s ease-in-out infinite; }
+
+  /* FAMILY BLOCKS */
+  .parents-block, .bride-block {
+    border-radius: 6px; padding: 13px 16px; margin: 10px 0;
+  }
+  .parents-block { background:linear-gradient(135deg,rgba(200,168,75,.08),rgba(200,168,75,.03)); border:1px solid rgba(200,168,75,.35); }
+  .bride-block   { background:linear-gradient(135deg,rgba(107,26,26,.06),rgba(107,26,26,.02)); border:1px solid rgba(107,26,26,.18); }
+  .parent-name { font-family:'Cinzel',serif; font-size:14px; font-weight:600; color:var(--maroon); margin-bottom:3px; }
+  .parent-detail { font-size:12px; color:var(--text-mid); font-style:italic; }
+  .late-pill { display:inline-block; font-size:9px; letter-spacing:2px; background:rgba(107,26,26,.12); color:var(--maroon); border-radius:20px; padding:2px 9px; font-family:'Lato',sans-serif; font-weight:300; text-transform:uppercase; vertical-align:middle; margin-left:5px; }
+  .blessing-text { font-style:italic; font-size:13px; color:var(--text-mid); line-height:1.6; margin:8px 0; }
+
+  /* PORTRAIT */
+  .portrait-ring { width:88px; height:88px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:42px; margin:9px auto; }
+  .ring-gold { background:linear-gradient(135deg,var(--gold-light),var(--gold)); box-shadow:0 0 0 3px var(--cream),0 0 0 5px var(--gold),0 8px 24px rgba(200,168,75,.3); }
+  .ring-rose { background:linear-gradient(135deg,#f8c0c0,#e87878); box-shadow:0 0 0 3px var(--cream),0 0 0 5px var(--maroon),0 8px 24px rgba(107,26,26,.2); }
+  .person-name { font-family:'Great Vibes',cursive; font-size:44px; color:var(--maroon); line-height:1; margin:3px 0; }
+  .degree { font-family:'Cinzel',serif; font-size:11px; color:var(--gold-dark); letter-spacing:1px; margin-bottom:5px; }
+  .company { font-size:13px; color:var(--text-mid); font-style:italic; margin-bottom:4px; }
+
+  /* SCRATCH CARD */
+  .scratch-wrapper {
+    position:relative; width:100%; max-width:300px; height:130px;
+    margin:12px auto; border-radius:14px; overflow:hidden;
+    box-shadow:0 8px 28px rgba(107,26,26,.28); cursor:crosshair;
+    touch-action:none; user-select:none;
+  }
+  .scratch-reveal {
+    position:absolute; inset:0;
+    background:linear-gradient(135deg,var(--maroon) 0%,#8b1a1a 100%);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+  }
+  .scratch-reveal .rl { font-family:'Lato',sans-serif; font-size:9px; letter-spacing:3px; text-transform:uppercase; color:var(--gold-light); opacity:.7; margin-bottom:5px; }
+  .scratch-reveal .rd { font-family:'Cinzel',serif; font-size:19px; font-weight:700; color:var(--gold-light); letter-spacing:1px; }
+  .scratch-reveal .rday { font-family:'Great Vibes',cursive; font-size:24px; color:var(--gold-light); margin-top:1px; opacity:.92; }
+  canvas#scratchCanvas { position:absolute; inset:0; border-radius:14px; touch-action:none; }
+  .scratch-hint { font-size:11px; color:var(--gold-dark); letter-spacing:1.5px; margin-top:7px; animation:pulse 2s ease-in-out infinite; }
+  .scratch-done { display:none; font-size:11px; color:var(--maroon); margin-top:7px; font-family:'Lato',sans-serif; letter-spacing:1px; }
+  .time-row { display:grid; grid-template-columns:1fr 1fr; gap:9px; margin:10px 0; }
+  .time-chip { background:linear-gradient(135deg,var(--maroon),#8b1a1a); border-radius:8px; padding:11px 8px; color:var(--gold-light); box-shadow:0 4px 14px rgba(107,26,26,.2); }
+  .time-chip .ci { font-size:20px; margin-bottom:3px; }
+  .time-chip .cl { font-family:'Lato',sans-serif; font-size:8px; letter-spacing:2px; opacity:.7; text-transform:uppercase; margin-bottom:2px; }
+  .time-chip .cv { font-family:'Cinzel',serif; font-size:12px; font-weight:700; }
+
+  /* VENUE */
+  .venue-name { font-family:'Cinzel',serif; font-size:clamp(11px,3vw,14px); font-weight:700; color:var(--maroon); letter-spacing:1px; line-height:1.5; margin:7px 0 4px; }
+  .venue-address { font-size:13px; color:var(--text-mid); font-style:italic; line-height:1.6; margin-bottom:14px; }
+  .venue-illus { font-size:52px; margin:7px 0; filter:drop-shadow(0 4px 8px rgba(0,0,0,.1)); }
+  .map-btn {
+    display:inline-flex; align-items:center; gap:8px;
+    background:linear-gradient(135deg,var(--gold),var(--gold-dark));
+    color:#fff; text-decoration:none;
+    font-family:'Lato',sans-serif; font-size:13px; letter-spacing:1px;
+    padding:11px 26px; border-radius:30px; border:none; cursor:pointer;
+    box-shadow:0 5px 18px rgba(139,105,20,.38);
+    transition:transform .2s,box-shadow .2s;
+  }
+  .map-btn:hover { transform:translateY(-2px); box-shadow:0 8px 22px rgba(139,105,20,.48); }
+  .maps-note { font-size:10px; color:var(--gold-dark); margin-top:6px; font-style:italic; opacity:.8; }
+
+  /* CLOSING */
+  .closing-big { font-family:'Great Vibes',cursive; font-size:40px; color:var(--maroon); line-height:1.2; margin:8px 0; }
+  .closing-text { font-size:13px; color:var(--text-mid); font-style:italic; line-height:1.7; margin:7px 0 12px; }
+  .compliments { font-size:13px; color:var(--text-mid); margin-bottom:2px; }
+  .from-script { font-family:'Great Vibes',cursive; font-size:28px; color:var(--gold-dark); margin-bottom:10px; }
+  .contact-box { background:linear-gradient(135deg,rgba(200,168,75,.12),rgba(200,168,75,.04)); border:1px solid rgba(200,168,75,.4); border-radius:4px; padding:11px 16px; margin-top:9px; }
+  .phone-link { color:var(--maroon); text-decoration:none; font-family:'Cinzel',serif; font-weight:600; font-size:15px; letter-spacing:1px; }
+  .share-btn { display:inline-flex; align-items:center; gap:8px; background:linear-gradient(135deg,var(--maroon),var(--maroon-light)); color:var(--gold-light); border:none; font-family:'Lato',sans-serif; font-size:10px; letter-spacing:2px; text-transform:uppercase; padding:9px 20px; border-radius:2px; cursor:pointer; margin-top:11px; box-shadow:0 4px 14px rgba(107,26,26,.2); transition:transform .2s; }
+  .share-btn:hover { transform:translateY(-2px); }
+
+  /* NAV */
+  .nav-row { position:fixed; bottom:18px; left:50%; transform:translateX(-50%); display:flex; align-items:center; gap:12px; z-index:100; }
+  .nav-btn { background:linear-gradient(135deg,var(--maroon),var(--maroon-light)); color:var(--gold-light); border:none; width:40px; height:40px; border-radius:50%; font-size:18px; cursor:pointer; box-shadow:0 4px 14px rgba(107,26,26,.3); transition:transform .2s,opacity .2s; display:flex; align-items:center; justify-content:center; }
+  .nav-btn:disabled { opacity:.3; cursor:default; transform:none; }
+  .nav-btn:not(:disabled):hover { transform:scale(1.08); }
+  .dots { display:flex; gap:6px; align-items:center; }
+  .dot { width:6px; height:6px; border-radius:50%; background:rgba(107,26,26,.25); transition:all .3s; cursor:pointer; }
+  .dot.active { background:var(--maroon); transform:scale(1.4); box-shadow:0 0 6px rgba(107,26,26,.4); }
+
+  .progress-bar { position:fixed; top:0; left:0; height:3px; background:linear-gradient(90deg,var(--gold-dark),var(--maroon)); transition:width .5s ease; z-index:200; }
+  .page-counter { position:fixed; top:13px; right:15px; font-family:'Cinzel',serif; font-size:10px; color:var(--gold-dark); letter-spacing:2px; z-index:100; opacity:.7; }
+
+  .toast { position:fixed; top:20px; left:50%; transform:translateX(-50%) translateY(-70px); background:var(--maroon); color:var(--gold-light); font-family:'Lato',sans-serif; font-size:12px; letter-spacing:1px; padding:9px 22px; border-radius:30px; box-shadow:0 6px 20px rgba(0,0,0,.2); transition:transform .4s ease; z-index:300; white-space:nowrap; }
+  .toast.show { transform:translateX(-50%) translateY(0); }
+
+  @keyframes pulse { 0%,100%{opacity:.6;transform:translateY(0)} 50%{opacity:1;transform:translateY(-3px)} }
+  @keyframes float { 0%,100%{transform:translateY(0) rotate(0)} 33%{transform:translateY(-6px) rotate(3deg)} 66%{transform:translateY(-3px) rotate(-3deg)} }
+  @keyframes shimmer { 0%,100%{opacity:.5} 50%{opacity:1} }
+  @keyframes reveal-up { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+  .animate-child { opacity:0; }
+  .page.active .animate-child { animation:reveal-up .6s ease forwards; }
+  .page.active .animate-child:nth-child(1){animation-delay:.08s}
+  .page.active .animate-child:nth-child(2){animation-delay:.18s}
+  .page.active .animate-child:nth-child(3){animation-delay:.28s}
+  .page.active .animate-child:nth-child(4){animation-delay:.38s}
+  .page.active .animate-child:nth-child(5){animation-delay:.48s}
+  .page.active .animate-child:nth-child(6){animation-delay:.58s}
+  .page.active .animate-child:nth-child(7){animation-delay:.68s}
+  .page.active .animate-child:nth-child(8){animation-delay:.78s}
+  .page.active .animate-child:nth-child(9){animation-delay:.88s}
+
+  .floating { animation:float 4s ease-in-out infinite; }
+  .shimmer  { animation:shimmer 2.5s ease-in-out infinite; }
+</style>
+</head>
+<body>
+
+<div class="bg-texture"></div>
+<div class="progress-bar" id="progressBar"></div>
+<div class="page-counter" id="pageCounter">1 / 8</div>
+<div class="toast" id="toast">📋 Link copied!</div>
+
+<!-- ══ P1 COVER ══ -->
+<div class="page active" id="p1">
+  <div class="card">
+    <div class="deity-row animate-child">
+      <span class="floating" style="animation-delay:0s">✝️</span>
+      <span class="floating" style="animation-delay:.8s">🕉️</span>
+    </div>
+    <div class="animate-child"><div class="ornament-line"><span class="shimmer">✦ ✦ ✦</span></div></div>
+    <div class="main-title animate-child">Wedding Invitation</div>
+    <div class="animate-child"><div class="ornament-line"><span>🌸</span></div></div>
+    <div class="animate-child">
+      <div class="couple-names">V. ABHISHEK</div>
+      <span class="amp">&amp;</span>
+      <div class="couple-names">K. SOWMYA</div>
+    </div>
+    <div class="ornament-line animate-child"><span class="shimmer">❦</span></div>
+    <div class="tap-hint animate-child">TAP NEXT TO REVEAL ↓</div>
+  </div>
+</div>
+
+<!-- ══ P2 GROOM'S FAMILY ══ -->
+<div class="page" id="p2">
+  <div class="card">
+    <div class="animate-child">
+      <div class="ornament-line"><span>🪔</span></div>
+      <div class="page-title">Groom's Family</div>
+    </div>
+    <div class="parents-block animate-child">
+      <div style="font-size:20px;margin-bottom:8px">🙏</div>
+      <div class="parent-name">Mr. A.P. VENKATESAN</div>
+      <div style="font-size:12px;color:var(--gold-dark);margin:3px 0">—</div>
+      <div class="parent-name">Mrs. V. ANITHA</div>
+      <div class="parent-detail" style="margin-top:7px">
+        Rtd. Handloom House<br>All India H.F.M. Co-Op So Ltd., Madurai
+      </div>
+    </div>
+    <div class="blessing-text animate-child">
+      Request the pleasure of your Company with<br>
+      family and friends on the auspicious occasion<br>
+      of the marriage of their beloved son
+    </div>
+    <div class="ornament-line animate-child"><span class="shimmer">✦ ✦ ✦</span></div>
+    <div class="next-hint animate-child">NEXT → BRIDE'S FAMILY</div>
+  </div>
+</div>
+
+<!-- ══ P3 BRIDE'S FAMILY ══ -->
+<div class="page" id="p3">
+  <div class="card">
+    <div class="animate-child">
+      <div class="ornament-line"><span>🌸</span></div>
+      <div class="page-title">Bride's Family</div>
+    </div>
+
+    <div class="bride-block animate-child">
+      <div style="font-size:20px;margin-bottom:8px">🙏</div>
+
+      <div class="parent-name">Mr. K. KANTHARAJ</div>
+      <div style="font-size:12px;color:var(--gold-dark);margin:3px 0">—</div>
+
+      <div class="parent-name" style="display:inline-flex;align-items:center;gap:4px;justify-content:center">
+        Mrs. SELVAMANI
+        <span class="late-pill">Late</span>
+      </div>
+
+      <div class="parent-detail" style="margin-top:9px;line-height:1.7">
+        Parents of the Bride<br>
+        <span style="font-size:12px;color:var(--gold-dark)">🕊️ Her blessings forever guide us</span>
+      </div>
+    </div>
+
+    <div class="blessing-text animate-child">
+      Joyfully invite you to witness<br>
+      the auspicious union of their beloved daughter
+    </div>
+
+    <div class="ornament-line animate-child"><span class="shimmer">✦ ✦ ✦</span></div>
+    <div class="next-hint animate-child">NEXT → MEET THE GROOM</div>
+  </div>
+</div>
+
+<!-- ══ P4 GROOM ══ -->
+<div class="page" id="p4">
+  <div class="card">
+    <div class="animate-child">
+      <div class="ornament-line"><span>🌹</span></div>
+      <div class="section-label">The Groom</div>
+    </div>
+    <div class="portrait-ring ring-gold animate-child">🤵</div>
+    <div class="animate-child"><div class="person-name">V. Abhishek</div></div>
+    <div class="degree animate-child">M.Sc.</div>
+    <div class="company animate-child">Iopex Technology Private Ltd., Chennai</div>
+    <div class="ornament-line animate-child"><span class="shimmer">✦</span></div>
+    <div style="font-size:12px;color:var(--text-mid);font-style:italic;line-height:1.7" class="animate-child">
+      Son of Mr. A.P. Venkatesan<br>&amp; Mrs. V. Anitha, Madurai
+    </div>
+  </div>
+</div>
+
+<!-- ══ P5 BRIDE ══ -->
+<div class="page" id="p5">
+  <div class="card">
+    <div class="animate-child">
+      <div class="ornament-line"><span>🌸</span></div>
+      <div class="section-label">The Bride</div>
+    </div>
+    <div class="portrait-ring ring-rose animate-child">👰</div>
+    <div class="animate-child"><div class="person-name">K. Sowmya</div></div>
+    <div class="degree animate-child">B.Com.</div>
+    <div class="company animate-child">Capgemini Technology Service India Ltd.</div>
+    <div class="ornament-line animate-child"><span class="shimmer">✦</span></div>
+    <div style="font-size:12px;color:var(--text-mid);font-style:italic;line-height:1.7" class="animate-child">
+      Daughter of Mr. K. Kantharaj<br>&amp; Late Mrs. Selvamani
+    </div>
+  </div>
+</div>
+
+<!-- ══ P6 SCRATCH DATE ══ -->
+<div class="page" id="p6">
+  <div class="card">
+    <div class="animate-child">
+      <div class="ornament-line"><span>🪔</span></div>
+      <div class="page-title">The Auspicious Day</div>
+    </div>
+
+    <div style="font-size:12px;color:var(--text-mid);font-style:italic;margin-bottom:3px" class="animate-child">
+      ✨ Scratch the golden card to reveal the date
+    </div>
+
+    <div class="animate-child">
+      <div class="scratch-wrapper" id="scratchWrapper">
+        <div class="scratch-reveal">
+          <div class="rl">The Wedding Date</div>
+          <div class="rd">27th May 2026</div>
+          <div class="rday">Wednesday</div>
+        </div>
+        <canvas id="scratchCanvas"></canvas>
+      </div>
+      <div class="scratch-hint" id="scratchHint">🖐 Scratch here!</div>
+      <div class="scratch-done" id="scratchDone">🎉 Date revealed!</div>
+    </div>
+
+    <div class="time-row animate-child">
+      <div class="time-chip">
+        <div class="ci">🕘</div>
+        <div class="cl">Time</div>
+        <div class="cv">9:00 AM</div>
+        <div style="font-size:10px;opacity:.7;margin-top:2px">to 10:00 AM</div>
+      </div>
+      <div class="time-chip">
+        <div class="ci">💍</div>
+        <div class="cl">Occasion</div>
+        <div class="cv">Holy Matrimony</div>
+      </div>
+    </div>
+
+    <div class="ornament-line animate-child"><span class="shimmer">❦</span></div>
+    <div class="next-hint animate-child">NEXT → VENUE</div>
+  </div>
+</div>
+
+<!-- ══ P7 VENUE ══ -->
+<div class="page" id="p7">
+  <div class="card">
+    <div class="animate-child">
+      <div class="ornament-line"><span>🏛️</span></div>
+      <div class="page-title">The Sacred Venue</div>
+    </div>
+
+    <div class="venue-illus animate-child">🛕</div>
+
+    <div class="venue-name animate-child">
+      SRI THIRUPATHI GANGAIAMMAN<br>THIRUKOVIL THIRUMANA MANDAPAM
+    </div>
+
+    <div class="venue-address animate-child">
+      Valaivalakarapatti,<br>Anaicut Taluk, Vellore District
+    </div>
+
+    <div class="animate-child">
+      <button class="map-btn" onclick="openMap()">
+        📍 Open in Google Maps
+      </button>
+      <div class="maps-note">Tap to navigate • Opens Google Maps</div>
+    </div>
+
+    <div class="ornament-line animate-child"><span class="shimmer">✦ ✦ ✦</span></div>
+    <div class="next-hint animate-child">NEXT → FINAL MESSAGE</div>
+  </div>
+</div>
+
+<!-- ══ P8 CLOSING ══ -->
+<div class="page" id="p8">
+  <div class="card">
+    <div class="animate-child"><div class="ornament-line"><span>🌸 💐 🌸</span></div></div>
+    <div class="closing-big animate-child">You're Invited!</div>
+    <div class="closing-text animate-child">
+      We joyfully invite you, your family and friends<br>
+      to share and bless this precious occasion<br>
+      and make it a memorable one.
+    </div>
+    <div class="ornament-line animate-child"><span>✦</span></div>
+    <div class="compliments animate-child">With best compliments from</div>
+    <div class="from-script animate-child">Friends &amp; Relatives</div>
+    <div class="contact-box animate-child">
+      <div style="font-size:16px;margin-bottom:5px">📞</div>
+      <div style="font-family:'Cinzel',serif;font-size:12px;color:var(--maroon);font-weight:600;margin-bottom:3px">V. Abhishek</div>
+      <a class="phone-link" href="tel:+916383511571">6383 511 571</a>
+    </div>
+    <button class="share-btn animate-child" onclick="shareInvite()">🔗 Share Invitation</button>
+  </div>
+</div>
+
+<!-- ══ NAV ══ -->
+<nav class="nav-row">
+  <button class="nav-btn" id="prevBtn" onclick="changePage(-1)" disabled>‹</button>
+  <div class="dots" id="dotsContainer"></div>
+  <button class="nav-btn" id="nextBtn" onclick="changePage(1)">›</button>
+</nav>
+
+<script>
+/* ── NAVIGATION ── */
+const TOTAL = 8;
+let current = 0, isAnimating = false;
+const pages = Array.from(document.querySelectorAll('.page'));
+const dotsContainer = document.getElementById('dotsContainer');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+const progressBar = document.getElementById('progressBar');
+const pageCounter = document.getElementById('pageCounter');
+
+for (let i = 0; i < TOTAL; i++) {
+  const d = document.createElement('div');
+  d.className = 'dot' + (i === 0 ? ' active' : '');
+  d.onclick = () => goTo(i);
+  dotsContainer.appendChild(d);
+}
+
+function goTo(idx) {
+  if (isAnimating || idx === current) return;
+  isAnimating = true;
+  pages[idx].querySelectorAll('.animate-child').forEach(el => {
+    el.style.animation = 'none'; el.offsetHeight;
+    el.style.animation = ''; el.style.opacity = '0';
+  });
+  pages[current].classList.add('exit-up');
+  pages[current].classList.remove('active');
+  setTimeout(() => {
+    pages[current].classList.remove('exit-up');
+    current = idx;
+    pages[current].classList.add('active');
+    updateUI();
+    if (idx === 5) setTimeout(initScratch, 400);
+    setTimeout(() => { isAnimating = false; }, 900);
+  }, 600);
+}
+
+function changePage(dir) {
+  const n = current + dir;
+  if (n < 0 || n >= TOTAL) return;
+  goTo(n);
+}
+
+function updateUI() {
+  dotsContainer.querySelectorAll('.dot').forEach((d,i) => d.classList.toggle('active', i === current));
+  prevBtn.disabled = current === 0;
+  nextBtn.disabled = current === TOTAL - 1;
+  progressBar.style.width = ((current + 1) / TOTAL * 100) + '%';
+  pageCounter.textContent = (current + 1) + ' / ' + TOTAL;
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key==='ArrowRight'||e.key==='ArrowDown') changePage(1);
+  if (e.key==='ArrowLeft' ||e.key==='ArrowUp')   changePage(-1);
+});
+
+let tx = 0, ty = 0;
+document.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, {passive:true});
+document.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - tx;
+  const dy = e.changedTouches[0].clientY - ty;
+  if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 40) changePage(dx < 0 ? 1 : -1);
+});
+
+/* ── SCRATCH CARD ── */
+let scratchDone = false;
+
+function initScratch() {
+  if (scratchDone) return;
+  const wrapper = document.getElementById('scratchWrapper');
+  const canvas  = document.getElementById('scratchCanvas');
+  const hint    = document.getElementById('scratchHint');
+  const badge   = document.getElementById('scratchDone');
+  const W = wrapper.offsetWidth, H = wrapper.offsetHeight;
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext('2d');
+
+  // Gold foil fill
+  const g = ctx.createLinearGradient(0,0,W,H);
+  g.addColorStop(0,   '#c8a84b');
+  g.addColorStop(0.28,'#f0d890');
+  g.addColorStop(0.55,'#c8a84b');
+  g.addColorStop(0.82,'#e8d080');
+  g.addColorStop(1,   '#8b6914');
+  ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+
+  // Dot texture
+  ctx.fillStyle = 'rgba(255,255,255,0.1)';
+  for (let r=10; r<H; r+=16) for (let c=10; c<W; c+=16) {
+    ctx.beginPath(); ctx.arc(c,r,1.5,0,Math.PI*2); ctx.fill();
+  }
+
+  // Foil text
+  ctx.fillStyle = 'rgba(107,26,26,0.5)';
+  ctx.font = '700 12px Cinzel,serif'; ctx.textAlign = 'center';
+  ctx.fillText('✦  SCRATCH TO REVEAL  ✦', W/2, H/2+5);
+
+  ctx.globalCompositeOperation = 'destination-out';
+
+  let painting = false;
+
+  function scratch(x,y) {
+    if (scratchDone) return;
+    ctx.beginPath(); ctx.arc(x,y,28,0,Math.PI*2); ctx.fill();
+    // Check ~55% cleared
+    const d = ctx.getImageData(0,0,W,H).data;
+    let cleared = 0;
+    for (let i=3; i<d.length; i+=16) if (d[i]===0) cleared++;
+    if (cleared / (W*H/4) > 0.55) {
+      scratchDone = true;
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.fillRect(0,0,W,H);
+      hint.style.display='none'; badge.style.display='block';
+    }
+  }
+
+  canvas.addEventListener('mousedown', () => painting=true);
+  canvas.addEventListener('mouseup',   () => painting=false);
+  canvas.addEventListener('mouseleave',() => painting=false);
+  canvas.addEventListener('mousemove', e => {
+    if (!painting) return;
+    const r = canvas.getBoundingClientRect();
+    scratch(e.clientX-r.left, e.clientY-r.top);
+  });
+  canvas.addEventListener('touchstart', e => { e.preventDefault(); painting=true; }, {passive:false});
+  canvas.addEventListener('touchend',   e => { e.preventDefault(); painting=false; }, {passive:false});
+  canvas.addEventListener('touchmove',  e => {
+    e.preventDefault(); if (!painting) return;
+    const r = canvas.getBoundingClientRect(), t = e.touches[0];
+    scratch(t.clientX-r.left, t.clientY-r.top);
+  }, {passive:false});
+}
+
+/* ── MAP – opens Google Maps with search query ── */
+function openMap() {
+  const q = encodeURIComponent('Sri Thirupathi Gangaiamman Thirukovil Thirumana Mandapam Valaivalakarapatti Anaicut Vellore Tamil Nadu');
+  // google.navigation:q= URI tries to open Maps app on mobile
+  const appUrl = 'comgooglemaps://?q=' + q;
+  const webUrl = 'https://www.google.com/maps/search/?api=1&query=' + q;
+  // Try app deep link (works on Android/iOS if Maps installed), then web fallback
+  const start = Date.now();
+  window.location.href = appUrl;
+  setTimeout(() => {
+    if (Date.now() - start < 1500) window.open(webUrl, '_blank', 'noopener');
+  }, 800);
+}
+
+/* ── SHARE ── */
+function shareInvite() {
+  const url = window.location.href;
+  const text = '🌸 You\'re invited to the wedding of V. Abhishek & K. Sowmya on 27th May 2026 at Sri Thirupathi Gangaiamman Thirukovil Thirumana Mandapam, Vellore Dt. ✨';
+  if (navigator.share) {
+    navigator.share({ title: 'Wedding Invitation – Abhishek & Sowmya', text, url });
+  } else {
+    navigator.clipboard.writeText(url).then(() => {
+      const t = document.getElementById('toast');
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2800);
+    });
+  }
+}
+
+updateUI();
+</script>
+</body>
+</html>
